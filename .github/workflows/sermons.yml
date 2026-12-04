@@ -1,0 +1,59 @@
+# 유튜브 "2026년 주일설교" 재생목록에서 최근 설교 4편을 가져와 sermons.json을 갱신합니다.
+# 매주 주일 오후와 매일 밤에 자동으로 실행되고, Actions 탭에서 직접 실행할 수도 있습니다.
+# 재생목록을 바꾸려면 아래 PLAYLIST_ID만 새 재생목록의 list= 값으로 고치면 됩니다.
+name: 최신 설교 갱신
+
+on:
+  schedule:
+    - cron: "17 6 * * 0"    # 주일 오후 3:17 (한국 시간)
+    - cron: "47 12 * * *"   # 매일 밤 9:47 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PLAYLIST_ID: PLzNZVlqo5AvTCE5QnPDZ1U6p28Dfhouwc
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 재생목록 읽기
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request, xml.etree.ElementTree as ET
+          url = "https://www.youtube.com/feeds/videos.xml?playlist_id=" + os.environ["PLAYLIST_ID"]
+          xml = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()
+          ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+          items = []
+          for e in ET.fromstring(xml).findall("a:entry", ns):
+              vid = e.findtext("yt:videoId", namespaces=ns)
+              raw = (e.findtext("a:title", namespaces=ns) or "").strip()
+              pub = e.findtext("a:published", namespaces=ns) or ""
+              m = re.search(r"(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})", raw)
+              y, mo, d = (m.groups() if m else (pub[:4], pub[5:7], pub[8:10]))
+              parts = [p.strip() for p in re.sub(r"\|.*$", "", raw).split("/")]
+              head = re.sub(r"^성산교회\s*", "", parts[0]) if parts else raw
+              head = re.sub(r"^\[[^\]]*\]\s*", "", head)
+              items.append({
+                  "id": vid,
+                  "title": parts[1] if len(parts) > 1 else raw,
+                  "passage": head,
+                  "preacher": parts[2] if len(parts) > 2 else "",
+                  "date": f"{int(y)}.{int(mo):02d}.{int(d):02d}",
+              })
+          items.sort(key=lambda x: x["date"], reverse=True)
+          with open("sermons.json", "w", encoding="utf-8") as f:
+              json.dump(items[:4], f, ensure_ascii=False, indent=2)
+          print(json.dumps(items[:4], ensure_ascii=False, indent=2))
+          PY
+      - name: 바뀐 내용이 있으면 저장
+        run: |
+          if git diff --quiet sermons.json; then echo "변경 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sermons.json
+          git commit -m "최신 설교 목록 갱신"
+          git push
