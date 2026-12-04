@@ -1,0 +1,46 @@
+media:
+  input: img
+  output: /img
+content:
+  - name: ads
+    type: file
+    path: ads.json
+    list: true
+    fields:
+      - name: date
+        type: date
+      - name: title
+        type: string
+      - name: text
+        type: text
+      - name: image
+        type: image
+  - name: gallery
+    type: file
+    path: gallery.json
+    list: true
+    fields:
+      - name: date
+        type: date
+      - name: title
+        type: string
+      - name: text
+        type: text
+      - name: images
+        type: image
+        list: true
+  - name: sermons
+    type: file
+    path: sermons.json
+    list: true
+    fields:
+      - name: id
+        type: string
+      - name: title
+        type: string
+      - name: passage
+        type: string
+      - name: preacher
+        type: string
+      - name: date
+        type: string
