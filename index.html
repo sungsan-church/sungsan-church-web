@@ -94,8 +94,8 @@
   <section class="band" id="sermons" style="background:var(--soft)">
     <div class="wrap">
       <div class="sechead">
-        <div><h2>최신 설교</h2><p class="lead" style="margin:0">윤양중 담임목사</p></div>
-        <a class="more" href="https://www.youtube.com/@%EC%84%B1%EC%82%B0%EA%B5%90%ED%9A%8C-c5k/videos">설교 더보기 →</a>
+        <div><h2>최신 설교</h2><p class="lead" style="margin:0">2026년 주일설교</p></div>
+        <a class="more" href="https://www.youtube.com/playlist?list=PLzNZVlqo5AvTCE5QnPDZ1U6p28Dfhouwc">설교 더보기 →</a>
       </div>
       <div class="sermons" id="sermonList"></div>
       <p class="note" id="sermonNote"></p>
@@ -243,11 +243,11 @@ const embedLive = () => {
 }
 
 /* ── 최신 설교: sermons.json에 담긴 영상 중 최근 4개를 보여 줌 ──
-   형식: [{"id":"유튜브영상ID","title":"설교 제목","date":"2026.11.29"}, ...] */
+   GitHub Actions(최신 설교 갱신)가 유튜브 재생목록을 읽어 자동으로 채워 줌. */
 const box = document.getElementById('sermonList');
 const card = s => `<a class="sv" href="https://www.youtube.com/watch?v=${encodeURIComponent(s.id)}">
   <div class="th">${framed || !s.id ? '' : `<img src="https://i.ytimg.com/vi/${encodeURIComponent(s.id)}/hqdefault.jpg" alt="" loading="lazy">`}<div class="pl"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
-  <h3>${esc(s.title)}</h3><div class="dt">${esc(s.date)}</div></a>`;
+  <h3>${esc(s.title)}</h3><div class="dt">${esc([s.date, s.passage, s.preacher].filter(Boolean).join(' · '))}</div></a>`;
 const sample = [
   {id:"", title:"설교 제목이 이곳에 표시됩니다", date:"2026.11.29 주일"},
   {id:"", title:"설교 제목이 이곳에 표시됩니다", date:"2026.11.22 주일"},
