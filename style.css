@@ -3,11 +3,11 @@
    PICTURE: 하늘 아래 선 교회 건물 사진이 첫 화면을 채움
    COLOUR and TYPE: 로고의 십자가 빨강, 먹색, 콘크리트 회색, 하늘 파랑 / Noto Sans KR
    LAYOUT: 고정 상단바 → 사진 히어로 → 예배 → 설교 → 소식 그리드 → 오시는 길 */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#121416);--soft:light-dark(#f3f4f5,#1c1f22);--line:light-dark(#e3e5e8,#2c3034);
 --ink:light-dark(#16181a,#eef0f2);--mute:light-dark(#5d636a,#a4abb3);
 --red:light-dark(#c8202f,#ff5a66);--sky:light-dark(#1f6fb8,#7db8ee)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
@@ -22,8 +22,8 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:0 0 8px;font-weight:
 /* 상단바 */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:20px;height:64px}
-.logo{background:#fff;border-radius:8px;padding:5px 8px;flex:none}
-.logo img{height:30px;width:auto}
+.logo{flex:none;display:block}
+.logo img{height:34px;width:auto}
 nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:flex;align-items:center}
@@ -33,7 +33,7 @@ nav a:hover,nav a:focus-visible{background:var(--soft)}
 /* 히어로 */
 .hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#3d6f9e}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,14,20,.78) 100%)}
+
 .hero .wrap{position:relative;z-index:1;padding-bottom:clamp(32px,6vw,64px);width:100%}
 .hero small{font-size:15px;opacity:.9;font-weight:500}
 .hero h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:6px 0 20px;font-weight:900;letter-spacing:-.03em}
@@ -186,3 +186,8 @@ nav a[aria-current=page]{background:var(--soft)}
 @media(max-width:900px){.sermons{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.fgrid{grid-template-columns:1fr}.sermons{gap:12px}}
 @media(prefers-reduced-motion:reduce){.down,.onair::before{animation:none}}
+
+/* 첫 화면: 영상 비율(16:9)을 그대로 살려 휴대폰에서도 영상 속 글자가 잘리지 않게 */
+.hero{min-height:0;aspect-ratio:16/9;max-height:calc(100svh - 64px);width:100%}
+.hero video{object-position:50% 50%}
+@media(max-width:600px){.player:has(#liveCard){aspect-ratio:auto}.player #liveCard{position:static;padding:32px 16px}}
