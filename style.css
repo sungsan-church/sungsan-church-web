@@ -191,3 +191,12 @@ nav a[aria-current=page]{background:var(--soft)}
 .hero{min-height:0;aspect-ratio:16/9;max-height:calc(100svh - 64px);width:100%}
 .hero video{object-position:50% 50%}
 @media(max-width:600px){.player:has(#liveCard){aspect-ratio:auto}.player #liveCard{position:static;padding:32px 16px}}
+
+/* 갤러리: 여러 장 표시, 사진 넘기기 */
+.post .many{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px}
+.modal .pic{position:relative;overflow:hidden}
+.slides{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;background:#111;scroll-snap-align:start}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.nav.prev{left:8px}.nav.next{right:8px}

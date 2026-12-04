@@ -41,14 +41,13 @@
   <!-- 실시간 예배 -->
   <section class="band live" id="live">
     <div class="wrap">
-      <div class="livehead"><span class="onair">LIVE</span><h2 style="margin:0">예배실 실시간 중계</h2></div>
-      <p class="lead" style="margin-top:8px">예배 시간에 유튜브로 실시간 중계되는 예배를 이곳에서 함께 드릴 수 있습니다.</p>
+      <div class="livehead"><span class="onair">LIVE</span><h2 style="margin:0">예배 실시간 중계</h2></div>
+      <p class="lead" style="margin-top:8px">주일 2부 예배와 특별 집회를 유튜브로 실시간 중계합니다.</p>
       <div class="player" id="livePlayer">
         <div class="yt-card" id="liveCard">
           <div>
             <div class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
             <strong style="font-size:20px" id="liveMsg">지금은 실시간 중계 시간이 아닙니다</strong>
-            <div id="liveNext" style="color:#b5bcc4;margin-top:6px;font-size:15px"></div>
             <button type="button" id="liveOpen" class="btn line" style="margin-top:16px;background:none;color:#fff;cursor:pointer;font:inherit;font-weight:700">중계 화면 열기</button>
           </div>
         </div>
@@ -73,7 +72,7 @@
       </div>
       <div id="ads" role="tabpanel" aria-labelledby="tab-ads" class="ads"></div>
       <div id="photos" role="tabpanel" aria-labelledby="tab-photos" class="grid" hidden></div>
-      <p class="note">지금 보이는 광고와 사진은 화면 구성을 보여 드리기 위한 예시입니다.</p>
+      <div id="moreWrap" class="btns" style="justify-content:center" hidden><button id="more" class="btn line" type="button" style="background:none;color:var(--ink);cursor:pointer;font:inherit;font-weight:700">사진 더 보기</button></div>
     </div>
   </section>
 
@@ -137,49 +136,69 @@ const CHANNEL_ID = "UCbtmaCYvOty2dE7458ukE4Q";
 let framed = true; try { framed = window.self !== window.top; } catch(_) {}
 
 /* ── 교회 소식 ──
-   광고: ads 목록 맨 위에 한 줄 추가 (date는 "12.24"처럼 월.일)
-   갤러리: img 폴더에 사진을 넣고 photos 목록 맨 위에 한 줄 추가 */
-const ads = [
-  {date:"12.24", day:"목", title:"성탄 전야 예배", text:"성탄 전야 예배 시간과 장소를 이곳에 안내합니다."},
-  {date:"12.25", day:"금", title:"성탄절 예배", text:"성탄절 예배 안내 문구가 들어갑니다."},
-  {date:"12.31", day:"목", title:"송구영신 예배", text:"한 해를 보내고 새해를 맞는 예배 안내가 들어갑니다."},
-  {date:"01.03", day:"주일", title:"신년 주일", text:"새해 첫 주일 안내가 들어갑니다."}
-];
-const photos = [
-  {img:"img/hero.jpg", date:"2026.11", title:"우리 교회", text:"토정로 231, 성산교회입니다."},
-  {img:"img/building.jpg", date:"2026.11", title:"교회 전경", text:"길 건너편에서 본 교회 모습입니다."},
-  {img:"", color:"#c8202f", date:"2026.10", title:"새생명축제", text:"새생명축제 사진이 이곳에 올라갑니다."},
-  {img:"", color:"#1f6fb8", date:"2026.09", title:"청년대학부 모임", text:"청년대학부 사진이 이곳에 올라갑니다."},
-  {img:"", color:"#2b2f33", date:"2026.08", title:"교회학교 여름행사", text:"교회학교 행사 사진이 이곳에 올라갑니다."},
-  {img:"", color:"#6b7f8f", date:"2026.07", title:"전교인 모임", text:"전교인 행사 사진이 이곳에 올라갑니다."}
-];
-
+   광고는 ads.json, 갤러리는 gallery.json에서 읽어 옴.
+   두 파일은 Pages CMS(관리자 화면)에서 입력하면 자동으로 고쳐짐.
+   광고: 날짜가 지난 항목은 자동으로 숨기고, 가까운 날짜부터 보여 줌.
+   갤러리: 최신 날짜부터 9개씩 보여 주고 "더 보기"로 이어서 보여 줌. */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const visual = p => p.img
-  ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">`
-  : `<div class="ph" style="background:${esc(p.color||'#555')}">${esc(p.title)}</div>`;
+const WD = ["주일","월","화","수","목","금","토"];
+const parseDate = v => { const m = String(v || '').match(/(\d{4})-(\d{1,2})-(\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const fmtMD = d => `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+const fmtFull = d => `${d.getFullYear()}.${fmtMD(d)} (${WD[d.getDay()]})`;
+const imgSrc = v => String(v || '').replace(/^\//, '');   // "/img/uploads/a.jpg" → "img/uploads/a.jpg"
+const getJSON = f => fetch(f, {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => []);
 
 const adBox = document.getElementById('ads');
-adBox.innerHTML = ads.map((a,i) =>
-  `<button class="ad" type="button" data-i="${i}"><div class="when"><b>${esc(a.date)}</b>${esc(a.day)}</div><div><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div></button>`
-).join('');
 const grid = document.getElementById('photos');
-grid.innerHTML = photos.map((p,i) =>
-  `<button class="post" type="button" data-i="${i}" aria-label="${esc(p.title)} 크게 보기">${visual(p)}${p.img?`<span class="cap">${esc(p.title)}</span>`:''}</button>`
-).join('');
+let ads = [], photos = [], shown = 0;
+const today = new Date(); today.setHours(0, 0, 0, 0);
+
+const renderAds = () => {
+  adBox.innerHTML = ads.length ? ads.map((a, i) => {
+    const d = a._d;
+    return `<button class="ad" type="button" data-i="${i}"><div class="when"><b>${d ? fmtMD(d) : '공지'}</b>${d ? WD[d.getDay()] : ''}</div><div><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div></button>`;
+  }).join('') : '<p class="note">지금 올라온 광고가 없습니다.</p>';
+};
+const renderPhotos = () => {
+  shown = Math.min(photos.length, shown + 9);
+  grid.innerHTML = photos.length ? photos.slice(0, shown).map((p, i) => {
+    const first = (p.images || [])[0];
+    const many = (p.images || []).length > 1 ? `<span class="many" aria-hidden="true">${p.images.length}</span>` : '';
+    return `<button class="post" type="button" data-i="${i}" aria-label="${esc(p.title)} 사진 크게 보기"><img src="${esc(imgSrc(first))}" alt="" loading="lazy">${many}<span class="cap">${esc(p.title)}</span></button>`;
+  }).join('') : '<p class="note">아직 올라온 사진이 없습니다.</p>';
+  document.getElementById('moreWrap').hidden = shown >= photos.length;
+};
+
+Promise.all([getJSON('ads.json'), getJSON('gallery.json')]).then(([a, g]) => {
+  ads = (Array.isArray(a) ? a : []).map(x => ({...x, _d: parseDate(x.date)}))
+    .filter(x => x.title && (!x._d || x._d >= today))
+    .sort((x, y) => (x._d || today) - (y._d || today));
+  photos = (Array.isArray(g) ? g : []).map(x => ({...x, images: [].concat(x.images || x.image || []).filter(Boolean), _d: parseDate(x.date)}))
+    .filter(x => x.images.length)
+    .sort((x, y) => (y._d || 0) - (x._d || 0));
+  renderAds(); renderPhotos();
+});
+document.getElementById('more').addEventListener('click', renderPhotos);
 
 const dlg = document.getElementById('dlg');
-const openPost = (p, withPic) => {
+const openPost = (p, pics) => {
   const pic = document.getElementById('dlgPic');
-  pic.innerHTML = withPic ? visual(p) : ''; pic.hidden = !withPic;
-  dlg.querySelector('.modal').style.gridTemplateColumns = withPic ? '' : '1fr';
-  document.getElementById('dlgDate').textContent = p.date + (p.day ? ' (' + p.day + ')' : '');
-  document.getElementById('dlgTitle').textContent = p.title;
-  document.getElementById('dlgText').textContent = p.text;
-  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  pic.hidden = !pics.length;
+  pic.innerHTML = pics.length ? `<div class="slides">${pics.map(src => `<img src="${esc(imgSrc(src))}" alt="${esc(p.title)}">`).join('')}</div>` +
+    (pics.length > 1 ? `<button class="nav prev" type="button" aria-label="이전 사진">‹</button><button class="nav next" type="button" aria-label="다음 사진">›</button>` : '') : '';
+  dlg.querySelector('.modal').style.gridTemplateColumns = pics.length ? '' : '1fr';
+  document.getElementById('dlgDate').textContent = p._d ? fmtFull(p._d) : '';
+  document.getElementById('dlgTitle').textContent = p.title || '';
+  document.getElementById('dlgText').textContent = p.text || '';
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
 };
-grid.addEventListener('click', e => { const b = e.target.closest('.post'); if (b) openPost(photos[+b.dataset.i], true); });
-adBox.addEventListener('click', e => { const b = e.target.closest('.ad'); if (b) { const a = ads[+b.dataset.i]; openPost(a, !!a.img); } });
+document.getElementById('dlgPic').addEventListener('click', e => {
+  const b = e.target.closest('.nav'); if (!b) return;
+  const sl = e.currentTarget.querySelector('.slides');
+  sl.scrollBy({left: (b.classList.contains('next') ? 1 : -1) * sl.clientWidth, behavior: 'smooth'});
+});
+grid.addEventListener('click', e => { const b = e.target.closest('.post'); if (b) { const p = photos[+b.dataset.i]; openPost(p, p.images); } });
+adBox.addEventListener('click', e => { const b = e.target.closest('.ad'); if (b) { const a = ads[+b.dataset.i]; openPost(a, a.image ? [a.image] : []); } });
 document.getElementById('dlgClose').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
@@ -194,14 +213,11 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bgv.removeAttribut
 
 /* ── 실시간 예배 ──
    예배 시간(한국 시간)에는 유튜브 라이브 화면을 자동으로 띄우고,
-   그 밖의 시간에는 다음 예배 안내와 "중계 화면 열기" 버튼을 보여 줌.
+   그 밖의 시간(특별 집회 등)에는 "중계 화면 열기" 버튼으로 직접 열 수 있음.
    day: 0=주일 … 5=금요일, 시간은 "시:분" */
 const LIVE_TIMES = [
-  {day:0, from:"08:50", to:"10:30", name:"주일 1부 예배", at:"오전 9:00"},
-  {day:0, from:"10:50", to:"12:40", name:"주일 2부 예배", at:"오전 11:00"},
-  {day:5, from:"19:50", to:"21:30", name:"금요기도회",   at:"오후 8:00"}
+  {day:0, from:"10:50", to:"12:40"}   // 주일 2부 예배
 ];
-const DAYS = ["주일","월요일","화요일","수요일","목요일","금요일","토요일"];
 const embedLive = () => {
   document.getElementById('livePlayer').innerHTML =
     `<iframe src="https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=1&mute=1" title="성산교회 실시간 예배" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
@@ -213,15 +229,6 @@ const embedLive = () => {
   const now = LIVE_TIMES.find(w => w.day === kst.getDay() && mins >= m(w.from) && mins <= m(w.to));
   if (now && !framed) embedLive();
   else {
-    let best = null;
-    for (const w of LIVE_TIMES) {
-      let d = (w.day - kst.getDay() + 7) % 7;
-      if (d === 0 && mins > m(w.to)) d = 7;
-      const score = d * 1440 + m(w.from);
-      if (!best || score < best.score) best = {w, d, score};
-    }
-    if (best) document.getElementById('liveNext').textContent =
-      `다음 중계: ${best.d === 0 ? '오늘' : best.d === 1 ? '내일' : DAYS[best.w.day]} ${best.w.at} ${best.w.name}`;
     document.getElementById('liveOpen').addEventListener('click', () => {
       if (framed) location.href = `https://www.youtube.com/channel/${CHANNEL_ID}/live`; else embedLive();
     });
