@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성산교회 | 기독교한국침례회</title>
+<meta name="description" content="서울 마포구 토정로 231, 기독교한국침례회 성산교회. 주일예배 1부 오전 9시, 2부 오전 11시, 금요기도회 오후 8시, 새벽기도회 매일 오전 5시 30분.">
+<meta property="og:title" content="성산교회 | 기독교한국침례회">
+<meta property="og:description" content="서울 마포구 토정로 231 · 주일예배 오전 9시, 11시 · 금요기도회 오후 8시">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" type="image/png" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="성산교회 처음으로"><img src="img/logo.jpg" alt="기독교한국침례회 성산교회 SUNGSAN BAPTIST CHURCH" width="800" height="257"></a>
+    <nav aria-label="주 메뉴">
+      <a href="about.html">교회 안내</a>
+      <a href="#live">실시간 예배</a>
+      <a href="#news">교회 소식</a>
+      <a href="#sermons">설교</a>
+      <a href="about.html#visit">오시는 길</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 첫 화면: 배경 영상 (video/hero.mp4 파일을 넣으면 자동 재생, 없으면 사진이 보임) -->
+  <section class="hero">
+    <video id="bgv" autoplay muted loop playsinline preload="metadata" poster="img/hero.jpg" aria-hidden="true">
+      <source src="video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="wrap">
+      <small>기독교한국침례회 · 서울 마포구 토정로</small>
+      <h1>성산교회에<br>오신 것을 환영합니다</h1>
+      <div class="chips">
+        <span class="chip">주일 1부 <b>오전 9:00</b></span>
+        <span class="chip">주일 2부 <b>오전 11:00</b></span>
+        <span class="chip">금요기도회 <b>오후 8:00</b></span>
+      </div>
+      <div class="cta">
+        <a href="about.html#worship">예배 안내</a>
+        <a class="ghost" href="about.html#visit">오시는 길</a>
+      </div>
+    </div>
+    <svg class="down" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </section>
+
+  <!-- 실시간 예배 -->
+  <section class="band live" id="live">
+    <div class="wrap">
+      <div class="livehead"><span class="onair">LIVE</span><h2 style="margin:0">예배실 실시간 중계</h2></div>
+      <p class="lead" style="margin-top:8px">예배 시간에 유튜브로 실시간 중계되는 예배를 이곳에서 함께 드릴 수 있습니다.</p>
+      <div class="player" id="livePlayer">
+        <a class="yt-card" href="https://www.youtube.com/channel/UCbtmaCYvOty2dE7458ukE4Q/live">
+          <div>
+            <div class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
+            <strong style="font-size:20px">유튜브에서 실시간 예배 보기</strong>
+          </div>
+        </a>
+      </div>
+      <div class="btns">
+        <a class="btn red" href="https://www.youtube.com/channel/UCbtmaCYvOty2dE7458ukE4Q/live">유튜브 라이브로 보기</a>
+        <a class="btn line" href="https://www.youtube.com/@%EC%84%B1%EC%82%B0%EA%B5%90%ED%9A%8C-c5k?sub_confirmation=1">채널 구독하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 광고와 갤러리 -->
+  <section class="band" id="news">
+    <div class="wrap">
+      <div class="feedhead">
+        <div class="avatar"><img src="img/mark.png" alt=""></div>
+        <div><h2>교회 소식</h2><p>교회 광고와 행사 사진을 모아 둡니다.</p></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="교회 소식 분류">
+        <button class="tab" role="tab" id="tab-ads" aria-controls="ads" aria-selected="true" type="button">광고</button>
+        <button class="tab" role="tab" id="tab-photos" aria-controls="photos" aria-selected="false" type="button">갤러리</button>
+      </div>
+      <div id="ads" role="tabpanel" aria-labelledby="tab-ads" class="ads"></div>
+      <div id="photos" role="tabpanel" aria-labelledby="tab-photos" class="grid" hidden></div>
+      <p class="note">지금 보이는 광고와 사진은 화면 구성을 보여 드리기 위한 예시입니다.</p>
+    </div>
+  </section>
+
+  <!-- 최신 설교 -->
+  <section class="band" id="sermons" style="background:var(--soft)">
+    <div class="wrap">
+      <div class="sechead">
+        <div><h2>최신 설교</h2><p class="lead" style="margin:0">윤양중 담임목사</p></div>
+        <a class="more" href="https://www.youtube.com/@%EC%84%B1%EC%82%B0%EA%B5%90%ED%9A%8C-c5k/videos">설교 더보기 →</a>
+      </div>
+      <div class="sermons" id="sermonList"></div>
+      <p class="note" id="sermonNote"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <span class="flogo"><img src="img/logo.jpg" alt="성산교회"></span>
+        <div><strong>기독교한국침례회 성산교회</strong></div>
+        <div>담임목사 윤양중</div>
+      </div>
+      <div>
+        <h4>연락처</h4>
+        <ul>
+          <li>서울특별시 마포구 토정로 231</li>
+          <li>전화 <a href="tel:027111904">02-711-1904</a></li>
+          <li>팩스 070-9290-2032</li>
+        </ul>
+      </div>
+      <div>
+        <h4>예배 시간</h4>
+        <ul>
+          <li>주일 1부 오전 9:00 · 2부 오전 11:00</li>
+          <li>아동부 · 청소년부 주일 오전 11:00</li>
+          <li>금요기도회 오후 8:00</li>
+          <li>새벽기도회 매일 오전 5:30</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 성산교회. All rights reserved.</div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="modal">
+    <div class="pic" id="dlgPic"></div>
+    <div class="body">
+      <div class="date" id="dlgDate"></div>
+      <h3 id="dlgTitle"></h3>
+      <p id="dlgText"></p>
+      <button class="close" id="dlgClose" type="button">닫기</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const CHANNEL_ID = "UCbtmaCYvOty2dE7458ukE4Q";
+let framed = true; try { framed = window.self !== window.top; } catch(_) {}
+
+/* ── 교회 소식 ──
+   광고: ads 목록 맨 위에 한 줄 추가 (date는 "12.24"처럼 월.일)
+   갤러리: img 폴더에 사진을 넣고 photos 목록 맨 위에 한 줄 추가 */
+const ads = [
+  {date:"12.24", day:"목", title:"성탄 전야 예배", text:"성탄 전야 예배 시간과 장소를 이곳에 안내합니다."},
+  {date:"12.25", day:"금", title:"성탄절 예배", text:"성탄절 예배 안내 문구가 들어갑니다."},
+  {date:"12.31", day:"목", title:"송구영신 예배", text:"한 해를 보내고 새해를 맞는 예배 안내가 들어갑니다."},
+  {date:"01.03", day:"주일", title:"신년 주일", text:"새해 첫 주일 안내가 들어갑니다."}
+];
+const photos = [
+  {img:"img/hero.jpg", date:"2026.11", title:"우리 교회", text:"토정로 231, 성산교회입니다."},
+  {img:"img/building.jpg", date:"2026.11", title:"교회 전경", text:"길 건너편에서 본 교회 모습입니다."},
+  {img:"", color:"#c8202f", date:"2026.10", title:"새생명축제", text:"새생명축제 사진이 이곳에 올라갑니다."},
+  {img:"", color:"#1f6fb8", date:"2026.09", title:"청년대학부 모임", text:"청년대학부 사진이 이곳에 올라갑니다."},
+  {img:"", color:"#2b2f33", date:"2026.08", title:"교회학교 여름행사", text:"교회학교 행사 사진이 이곳에 올라갑니다."},
+  {img:"", color:"#6b7f8f", date:"2026.07", title:"전교인 모임", text:"전교인 행사 사진이 이곳에 올라갑니다."}
+];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const visual = p => p.img
+  ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">`
+  : `<div class="ph" style="background:${esc(p.color||'#555')}">${esc(p.title)}</div>`;
+
+const adBox = document.getElementById('ads');
+adBox.innerHTML = ads.map((a,i) =>
+  `<button class="ad" type="button" data-i="${i}"><div class="when"><b>${esc(a.date)}</b>${esc(a.day)}</div><div><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div></button>`
+).join('');
+const grid = document.getElementById('photos');
+grid.innerHTML = photos.map((p,i) =>
+  `<button class="post" type="button" data-i="${i}" aria-label="${esc(p.title)} 크게 보기">${visual(p)}${p.img?`<span class="cap">${esc(p.title)}</span>`:''}</button>`
+).join('');
+
+const dlg = document.getElementById('dlg');
+const openPost = (p, withPic) => {
+  const pic = document.getElementById('dlgPic');
+  pic.innerHTML = withPic ? visual(p) : ''; pic.hidden = !withPic;
+  dlg.querySelector('.modal').style.gridTemplateColumns = withPic ? '' : '1fr';
+  document.getElementById('dlgDate').textContent = p.date + (p.day ? ' (' + p.day + ')' : '');
+  document.getElementById('dlgTitle').textContent = p.title;
+  document.getElementById('dlgText').textContent = p.text;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+};
+grid.addEventListener('click', e => { const b = e.target.closest('.post'); if (b) openPost(photos[+b.dataset.i], true); });
+adBox.addEventListener('click', e => { const b = e.target.closest('.ad'); if (b) { const a = ads[+b.dataset.i]; openPost(a, !!a.img); } });
+document.getElementById('dlgClose').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+const tabs = [...document.querySelectorAll('.tab')];
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+}));
+
+/* ── 첫 화면 영상: 움직임 줄이기 설정을 켠 사람에게는 멈춤 ── */
+const bgv = document.getElementById('bgv');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bgv.removeAttribute('autoplay'); bgv.pause(); }
+
+/* ── 실시간 예배: 실제 홈페이지에서는 채널의 현재 라이브 방송이 화면 안에 나옴 ── */
+if (!framed) {
+  document.getElementById('livePlayer').innerHTML =
+    `<iframe src="https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}" title="성산교회 실시간 예배" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+}
+
+/* ── 최신 설교: sermons.json에 담긴 영상 중 최근 4개를 보여 줌 ──
+   형식: [{"id":"유튜브영상ID","title":"설교 제목","date":"2026.11.29"}, ...] */
+const box = document.getElementById('sermonList');
+const card = s => `<a class="sv" href="https://www.youtube.com/watch?v=${encodeURIComponent(s.id)}">
+  <div class="th">${framed ? '' : `<img src="https://i.ytimg.com/vi/${encodeURIComponent(s.id)}/hqdefault.jpg" alt="" loading="lazy">`}<div class="pl"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+  <h3>${esc(s.title)}</h3><div class="dt">${esc(s.date)}</div></a>`;
+const sample = [
+  {id:"", title:"설교 제목이 이곳에 표시됩니다", date:"2026.11.29 주일"},
+  {id:"", title:"설교 제목이 이곳에 표시됩니다", date:"2026.11.22 주일"},
+  {id:"", title:"설교 제목이 이곳에 표시됩니다", date:"2026.11.15 주일"},
+  {id:"", title:"설교 제목이 이곳에 표시됩니다", date:"2026.11.08 주일"}
+];
+const showSample = () => {
+  box.innerHTML = sample.map(card).join('').replaceAll('href="https://www.youtube.com/watch?v="', 'href="https://www.youtube.com/@%EC%84%B1%EC%82%B0%EA%B5%90%ED%9A%8C-c5k/videos"');
+  document.getElementById('sermonNote').textContent = '지금은 자리만 잡아 둔 예시입니다. 설교 재생목록을 연결하면 최근 설교 4편이 자동으로 표시됩니다.';
+};
+fetch('sermons.json', {cache:'no-cache'})
+  .then(r => r.ok ? r.json() : [])
+  .then(list => Array.isArray(list) && list.length ? box.innerHTML = list.slice(0,4).map(card).join('') : showSample())
+  .catch(showSample);
+}
+</script>
+</body>
+</html>

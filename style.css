@@ -1,0 +1,188 @@
+/* VOICE: 따뜻하고 단정한 동네 교회, 군더더기 없이
+   IDEA: 교회 주보 + 인스타그램 피드
+   PICTURE: 하늘 아래 선 교회 건물 사진이 첫 화면을 채움
+   COLOUR and TYPE: 로고의 십자가 빨강, 먹색, 콘크리트 회색, 하늘 파랑 / Noto Sans KR
+   LAYOUT: 고정 상단바 → 사진 히어로 → 예배 → 설교 → 소식 그리드 → 오시는 길 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--soft:light-dark(#f3f4f5,#1c1f22);--line:light-dark(#e3e5e8,#2c3034);
+--ink:light-dark(#16181a,#eef0f2);--mute:light-dark(#5d636a,#a4abb3);
+--red:light-dark(#c8202f,#ff5a66);--sky:light-dark(#1f6fb8,#7db8ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:0 0 8px;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 32px}
+
+/* 상단바 */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:64px}
+.logo{background:#fff;border-radius:8px;padding:5px 8px;flex:none}
+.logo img{height:30px;width:auto}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* 히어로 */
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#3d6f9e}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,14,20,.78) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:clamp(32px,6vw,64px);width:100%}
+.hero small{font-size:15px;opacity:.9;font-weight:500}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:6px 0 20px;font-weight:900;letter-spacing:-.03em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-size:15px;white-space:nowrap}
+.chip b{font-weight:700}
+
+/* 예배 */
+.times{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.times li{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.times .t{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.times .t span{font-size:15px;font-weight:500;color:var(--mute);margin-right:6px}
+.times .n{font-size:19px;font-weight:700}
+.times li{grid-template-columns:minmax(200px,300px) minmax(0,1fr)}
+.day{display:inline-block;font-style:normal;font-size:15px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:3px 10px;margin-right:12px;vertical-align:middle;position:relative;top:-4px}
+.day.fri{background:var(--sky)}.day.daily{background:var(--ink);color:var(--bg)}
+.times .d{color:var(--mute);font-size:15px}
+.pastor{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;margin-top:8px;background:var(--soft);border-radius:20px;padding:24px}
+.pastor img{width:200px;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:14px;background:#fff}
+.pastor .role{color:var(--red);font-weight:700;font-size:15px}
+.pastor h3{font-size:26px;margin:2px 0 10px}
+.pastor p{margin:0;color:var(--mute)}
+.pastor .greet{color:var(--ink);font-size:16.5px;line-height:1.8;max-width:62ch}.pastor .greet+.greet{margin-top:10px}
+.pastor{align-items:start}
+
+/* 설교 */
+.sermon{background:#14171a;color:#fff}
+.sermon .lead{color:#b5bcc4}
+.player{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-card{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;background:linear-gradient(135deg,#23272c,#0d0f11)}
+.yt-card div{text-align:center}
+.play{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 10px 30px rgba(200,32,47,.45)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.red{background:#c8202f;color:#fff}
+.btn.line{border:1px solid currentColor}
+
+/* 소식 피드 */
+.feedhead{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.avatar{width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--red);display:grid;place-items:center;flex:none;overflow:hidden}
+.avatar img{width:78%;height:78%;object-fit:contain}
+.feedhead h2{margin:0;font-size:24px}
+.feedhead p{margin:0;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.post{position:relative;aspect-ratio:1;border:0;padding:0;cursor:pointer;overflow:hidden;border-radius:6px;background:var(--soft);color:#fff;font:inherit;text-align:left}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.post:hover img{transform:scale(1.04)}
+.post .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;font-weight:700;font-size:clamp(13px,1.8vw,18px);line-height:1.3}
+.post .cap{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:14px;font-weight:500;opacity:0;transition:opacity .25s}
+.post:hover .cap,.post:focus-visible .cap{opacity:1}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{flex:1;max-width:200px;min-height:48px;border:0;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ad{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ad:hover{border-color:var(--mute)}
+.ad .when{background:var(--soft);border-radius:10px;padding:8px 10px;text-align:center;min-width:64px;font-size:13px;color:var(--mute);line-height:1.3}
+.ad .when b{display:block;font-size:20px;color:var(--red)}
+.ad h3{margin:0 0 4px;font-size:18px}
+.ad p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:760px){.ads{grid-template-columns:1fr}}
+
+/* 모달 */
+dialog{border:0;padding:0;border-radius:16px;max-width:min(920px,94vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.modal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.modal .pic{aspect-ratio:1;background:var(--soft)}
+.modal .pic img,.modal .pic .ph{width:100%;height:100%;object-fit:cover}
+.modal .body{padding:24px;display:flex;flex-direction:column;gap:8px}
+.modal .date{color:var(--mute);font-size:14px}
+.modal h3{margin:0;font-size:22px}
+.modal p{margin:0;white-space:pre-line}
+.close{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;cursor:pointer}
+
+/* 오시는 길 */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.visit .photo{border-radius:20px;overflow:hidden;min-height:360px}
+.visit .photo{position:relative}.visit .photo img{width:100%;height:100%;object-fit:cover}
+.visit .photo.live{background:var(--bg)}.visit .photo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapbtn{position:absolute;left:16px;bottom:16px;background:#03c75a;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:0 20px;min-height:46px;display:flex;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.visit h2{margin-bottom:24px}
+dl{margin:0 0 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;font-size:17px}
+dt{color:var(--mute);font-size:15px;padding-top:2px}
+dd{margin:0;font-weight:500}
+dd a{text-decoration:none;border-bottom:1px solid var(--line)}
+.maps .btn{background:var(--soft);color:var(--ink)}
+
+footer{background:var(--soft);padding:36px 0;font-size:14px;color:var(--mute)}
+footer b{color:var(--ink)}
+
+@media(max-width:760px){
+  .bar{gap:10px}.logo img{height:24px}nav a{padding:8px 9px;font-size:14px}
+  .pastor{grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px}.pastor img{width:110px}.pastor h3{font-size:21px}
+  .visit{grid-template-columns:1fr}.visit .photo{min-height:300px;order:-1}
+  .modal{grid-template-columns:1fr}
+  .grid{gap:3px}.post{border-radius:2px}
+}
+@media(max-width:600px){
+  .bar{height:auto;flex-wrap:wrap;padding:10px 0 4px;gap:4px}.logo{order:0}nav{width:100%;margin:0 -8px}
+  html{scroll-padding-top:110px}
+  .times li{grid-template-columns:1fr;gap:2px;padding:18px 0}
+  .post .ph{padding:8px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.post img{transition:none}}
+
+/* ── 첫 화면 배경 영상 ── */
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .cta a{background:#fff;color:#16181a;text-decoration:none;font-weight:700;border-radius:999px;padding:0 22px;min-height:46px;display:inline-flex;align-items:center}
+.hero .cta a.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.down{position:absolute;left:50%;bottom:14px;z-index:1;transform:translateX(-50%);color:#fff;opacity:.8;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* ── 실시간 예배 ── */
+.live{background:#14171a;color:#fff}
+.live .lead{color:#b5bcc4}
+.livehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.onair{display:inline-flex;align-items:center;gap:6px;background:#c8202f;color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:4px 10px}
+.onair::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ── 최신 설교 ── */
+.sermons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sv{text-decoration:none;color:inherit;display:block}
+.sv .th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#2a2f35,#121416)}
+.sv .th img{width:100%;height:100%;object-fit:cover}
+.sv .th .pl{position:absolute;inset:0;display:grid;place-items:center}
+.sv .th .pl span{width:48px;height:48px;border-radius:50%;background:rgba(200,32,47,.92);display:grid;place-items:center}
+.sv h3{font-size:16px;line-height:1.4;margin:10px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sv .dt{font-size:13px;color:var(--mute)}
+.sechead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sechead h2{margin:0}
+.more{font-weight:700;text-decoration:none;font-size:15px;color:var(--mute)}
+.more:hover{color:var(--ink)}
+
+/* ── 하단 교회 정보 ── */
+footer{background:#14171a;color:#b5bcc4;padding:48px 0 32px;font-size:14.5px}
+footer b,footer strong{color:#fff}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+.fgrid h4{color:#fff;font-size:15px;margin:0 0 10px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fgrid a{text-decoration:none}
+.flogo{display:inline-block;background:#fff;border-radius:8px;padding:6px 10px;margin-bottom:14px}
+.flogo img{height:30px;width:auto}
+.copy{border-top:1px solid #2c3034;margin-top:32px;padding-top:18px;font-size:13px}
+nav a[aria-current=page]{background:var(--soft)}
+
+@media(max-width:900px){.sermons{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.fgrid{grid-template-columns:1fr}.sermons{gap:12px}}
+@media(prefers-reduced-motion:reduce){.down,.onair::before{animation:none}}
