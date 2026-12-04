@@ -57,12 +57,14 @@
       <div class="livehead"><span class="onair">LIVE</span><h2 style="margin:0">예배실 실시간 중계</h2></div>
       <p class="lead" style="margin-top:8px">예배 시간에 유튜브로 실시간 중계되는 예배를 이곳에서 함께 드릴 수 있습니다.</p>
       <div class="player" id="livePlayer">
-        <a class="yt-card" href="https://www.youtube.com/channel/UCbtmaCYvOty2dE7458ukE4Q/live">
+        <div class="yt-card" id="liveCard">
           <div>
             <div class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
-            <strong style="font-size:20px">유튜브에서 실시간 예배 보기</strong>
+            <strong style="font-size:20px" id="liveMsg">지금은 실시간 중계 시간이 아닙니다</strong>
+            <div id="liveNext" style="color:#b5bcc4;margin-top:6px;font-size:15px"></div>
+            <button type="button" id="liveOpen" class="btn line" style="margin-top:16px;background:none;color:#fff;cursor:pointer;font:inherit;font-weight:700">중계 화면 열기</button>
           </div>
-        </a>
+        </div>
       </div>
       <div class="btns">
         <a class="btn red" href="https://www.youtube.com/channel/UCbtmaCYvOty2dE7458ukE4Q/live">유튜브 라이브로 보기</a>
@@ -204,17 +206,47 @@ tabs.forEach(t => t.addEventListener('click', () => {
 const bgv = document.getElementById('bgv');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bgv.removeAttribute('autoplay'); bgv.pause(); }
 
-/* ── 실시간 예배: 실제 홈페이지에서는 채널의 현재 라이브 방송이 화면 안에 나옴 ── */
-if (!framed) {
+/* ── 실시간 예배 ──
+   예배 시간(한국 시간)에는 유튜브 라이브 화면을 자동으로 띄우고,
+   그 밖의 시간에는 다음 예배 안내와 "중계 화면 열기" 버튼을 보여 줌.
+   day: 0=주일 … 5=금요일, 시간은 "시:분" */
+const LIVE_TIMES = [
+  {day:0, from:"08:50", to:"10:30", name:"주일 1부 예배", at:"오전 9:00"},
+  {day:0, from:"10:50", to:"12:40", name:"주일 2부 예배", at:"오전 11:00"},
+  {day:5, from:"19:50", to:"21:30", name:"금요기도회",   at:"오후 8:00"}
+];
+const DAYS = ["주일","월요일","화요일","수요일","목요일","금요일","토요일"];
+const embedLive = () => {
   document.getElementById('livePlayer').innerHTML =
-    `<iframe src="https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}" title="성산교회 실시간 예배" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+    `<iframe src="https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=1&mute=1" title="성산교회 실시간 예배" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+};
+{
+  const kst = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000);
+  const mins = kst.getHours() * 60 + kst.getMinutes();
+  const m = t => { const [h, mm] = t.split(':').map(Number); return h * 60 + mm; };
+  const now = LIVE_TIMES.find(w => w.day === kst.getDay() && mins >= m(w.from) && mins <= m(w.to));
+  if (now && !framed) embedLive();
+  else {
+    let best = null;
+    for (const w of LIVE_TIMES) {
+      let d = (w.day - kst.getDay() + 7) % 7;
+      if (d === 0 && mins > m(w.to)) d = 7;
+      const score = d * 1440 + m(w.from);
+      if (!best || score < best.score) best = {w, d, score};
+    }
+    if (best) document.getElementById('liveNext').textContent =
+      `다음 중계: ${best.d === 0 ? '오늘' : best.d === 1 ? '내일' : DAYS[best.w.day]} ${best.w.at} ${best.w.name}`;
+    document.getElementById('liveOpen').addEventListener('click', () => {
+      if (framed) location.href = `https://www.youtube.com/channel/${CHANNEL_ID}/live`; else embedLive();
+    });
+  }
 }
 
 /* ── 최신 설교: sermons.json에 담긴 영상 중 최근 4개를 보여 줌 ──
    형식: [{"id":"유튜브영상ID","title":"설교 제목","date":"2026.11.29"}, ...] */
 const box = document.getElementById('sermonList');
 const card = s => `<a class="sv" href="https://www.youtube.com/watch?v=${encodeURIComponent(s.id)}">
-  <div class="th">${framed ? '' : `<img src="https://i.ytimg.com/vi/${encodeURIComponent(s.id)}/hqdefault.jpg" alt="" loading="lazy">`}<div class="pl"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+  <div class="th">${framed || !s.id ? '' : `<img src="https://i.ytimg.com/vi/${encodeURIComponent(s.id)}/hqdefault.jpg" alt="" loading="lazy">`}<div class="pl"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>
   <h3>${esc(s.title)}</h3><div class="dt">${esc(s.date)}</div></a>`;
 const sample = [
   {id:"", title:"설교 제목이 이곳에 표시됩니다", date:"2026.11.29 주일"},
