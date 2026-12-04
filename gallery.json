@@ -1,4 +1,10 @@
 [
-  {"date": "2026-11-29", "title": "우리 교회", "text": "(예시) 토정로 231, 성산교회입니다.", "images": ["/img/hero.jpg", "/img/building.jpg"]},
-  {"date": "2026-11-22", "title": "교회 전경", "text": "(예시) 길 건너편에서 본 교회 모습입니다.", "images": ["/img/building.jpg"]}
+  {
+    "date": "2026-11-22",
+    "title": "교회 전경",
+    "text": "(예시) 길 건너편에서 본 교회 모습입니다.",
+    "images": [
+      "/img/building.jpg"
+    ]
+  }
 ]
